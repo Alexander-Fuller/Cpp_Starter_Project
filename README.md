@@ -7,8 +7,8 @@ This project creates an environment for C++ programming.
 Run this in the terminal:
 
 ```bash
-docker build --file ./Dockerfile --tag=image_name .
-docker container run -it --name container_name image_name
+docker build --file ./Dockerfile --tag=my_dev_container:latest .
+docker container run -it my_dev_container:latest
 ```
 
 This will put you in a `bash` session in an Ubuntu Docker container.
