@@ -1,0 +1,7 @@
+Checks: >
+    *,
+    -altera*,
+    -fuchsia*,
+    -llvmlibc*,
+
+FormatStyle: 'file'
