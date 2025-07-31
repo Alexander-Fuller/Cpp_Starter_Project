@@ -7,7 +7,7 @@ This project creates an environment for C++ programming.
 Run this in the terminal:
 
 ```bash
-docker build --file ./Dockerfile --tag=my_dev_container:latest .
+docker build --file ./.devcontainer/Dockerfile --tag=my_dev_container:latest .
 docker container run -it my_dev_container:latest
 ```
 
