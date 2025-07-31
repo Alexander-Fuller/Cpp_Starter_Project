@@ -7,9 +7,4 @@
 	},
 	"workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/${localWorkspaceFolderBasename},type=bind,consistency=delegated",
 	"workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
-	"features": {
-		"git": "latest",
-		"git-lfs": "latest",
-		"powershell": "latest"
-	}
 }
