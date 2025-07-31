@@ -1,42 +1,41 @@
-FROM ubuntu:latest
+ARG VARIANT="noble"
+FROM ubuntu:${VARIANT}
 LABEL maintainer="Alexander Fuller <alex.fuller1@gmail.com>"
 LABEL description="Ubuntu environment for C++ programming"
 
+# Restate the variant to use it later on in the llvm and cmake installations
+ARG VARIANT
+
+# Install necessary packages available from standard repos
 RUN apt-get update -qq
-RUN apt-get upgrade -y -qq
-RUN apt-get install -y -qq --no-install-recommends \
-    build-essential \
+RUN export DEBIAN_FRONTEND=noninteractive && apt-get install -y --no-install-recommends \
+    apt-utils \
+    # build-essential \
     ca-certificates \
-    clang \
-    clang-format \
-    clang-tidy \
-    clang-tools \
-    clangd \
-    cmake \
-    # cppcheck \
-    # cuda-toolkit-XX \
     # curl \
     # doxygen \
     # doxygen-doc \
-    g++ \
-    gcc \
-    gdb \
+    file \
     git \
-    # iwyu \
-    # less \
+    gpg-agent \
     # libboost-all-dev \
-    # lld \
-    # lldb \
-    # llvm \
-    # llvm-dev \
     make \
     ninja-build \
-    # python3 \
-    # python3-pip \
-    # rsync \
+    openssh-client \
+    rsync \
+    software-properties-common \
     # valgrind \
-    wget
-    # zip
+    wget \
+    zip
+
+# Add GNU Compiler Collection
+ARG GCC_VER="14"
+RUN add-apt-repository -y ppa:ubuntu-toolchain-r/test
+RUN apt-get install -y --no-install-recommends \
+    g++-${GCC_VER} \
+    gcc-${GCC_VER} \
+    gdb
+
 
 RUN update-ca-certificates
 RUN apt-get autoremove -y && apt-get clean && rm -rf /var/lib/apt/lists/*
