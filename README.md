@@ -2,6 +2,10 @@
 
 This project creates an environment for C++ programming.
 
+The easiest way to use this project is to "Reopen in Container" in VS Code. This will build the Dockerfile in the background and then re-open VS Code with custom extensions installed.
+
+Alternatively, you can manually build the Docker image and attach to a container.
+
 ## Docker instructions
 
 Run this in the terminal:
