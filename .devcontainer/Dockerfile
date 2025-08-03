@@ -2,11 +2,11 @@
 ARG VARIANT="noble"
 FROM ubuntu:${VARIANT}
 
-# Restate the variant to use it later on in the llvm and cmake installations
+# Restate the variant to use it later
 ARG VARIANT
 ARG GCC_VER="14"
 
-# Install necessary packages available from standard repos
+# Standard packages and GNU compiler and tools
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update -qq && \
     apt-get install -y --no-install-recommends \
@@ -25,7 +25,7 @@ RUN apt-get update -qq && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-# Add LLVM compiler collection
+# LLVM compiler and tools
 ARG LLVM_VER="19"
 ENV LLVM_URL="http://apt.llvm.org/${VARIANT}/"
 ENV LLVM_PKG="llvm-toolchain-${VARIANT}-${LLVM_VER}"
@@ -49,7 +49,7 @@ RUN update-alternatives --install /usr/bin/clang        clang       $(which clan
     update-alternatives --install /usr/bin/g++          g++         $(which g++-${GCC_VER})         100 && \
     update-alternatives --install /usr/bin/gcc          gcc         $(which gcc-${GCC_VER})         100
 
-# Add CMake
+# CMake
 ENV CMAKE_URL="https://apt.kitware.com/ubuntu/"
 RUN wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | gpg --dearmor - | tee /etc/apt/trusted.gpg.d/kitware.gpg >/dev/null && \
     apt-add-repository -y "deb ${CMAKE_URL} ${VARIANT} main" && \
@@ -57,8 +57,7 @@ RUN wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/nul
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-
-# Install include-what-you-use
+# include-what-you-use
 ENV IWYU=/home/iwyu
 ENV IWYU_BUILD=${IWYU}/build
 ENV IWYU_SRC=${IWYU}/include-what-you-use
