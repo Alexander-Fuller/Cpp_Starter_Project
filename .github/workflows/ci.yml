@@ -24,6 +24,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Installs the Devcontainer CLI. This is a crucial step.
+      - name: Install Devcontainer CLI
+        run: npm install -g @devcontainers/cli
+
       # Builds and starts the devcontainer.
       - name: Build and start devcontainer
         run: devcontainer up --workspace-folder .
