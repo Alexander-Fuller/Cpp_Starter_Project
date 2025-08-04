@@ -1,0 +1,33 @@
+name: CI
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events for the main branch
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This job will build and test the devcontainer
+  build-devcontainer:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-24.04
+
+    # A sequence of tasks to be run
+    steps:
+      # Checks out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Installs the Devcontainer CLI. This is a crucial step.
+      - name: Install Devcontainer CLI
+        run: npm install -g @devcontainers/cli
+
+      # Builds the devcontainer. This command will check for syntax errors and build the image.
+      - name: Build devcontainer
+        run: devcontainer build --workspace-folder .
