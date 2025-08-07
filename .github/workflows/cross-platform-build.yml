@@ -1,0 +1,52 @@
+# A name for your workflow, which will appear in the "Actions" tab on GitHub
+name: C++ Cross-Platform Build
+
+# This workflow will run on every push or pull request to the 'main' branch
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+    # This is the key for multi-platform testing. It tells GitHub to run this
+    # job multiple times, each time with a different value for 'os'.
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    # The type of virtual machine to run the job on, taken from the matrix
+    runs-on: ${{ matrix.os }}
+
+    # --- STEPS ---
+    # A sequence of tasks that will be executed as part of the job
+    steps:
+    # Step 1: Check out your repository's code into the runner
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    # Step 2: Build the C++ code. The command is different for each OS.
+    # We use 'if' conditions to run the correct command based on the runner's OS.
+    - name: Build on Linux/macOS
+      if: runner.os == 'Linux' || runner.os == 'macOS'
+      run: g++ ./src/main.cpp -o my_app
+
+    - name: Build on Windows
+      if: runner.os == 'Windows'
+      # 'cl.exe' is the Microsoft C++ (MSVC) compiler.
+      # '/EHsc' is a standard flag for error handling.
+      # '/Fe:' specifies the output executable name.
+      run: cl.exe /EHsc ./src/main.cpp /Fe:my_app.exe
+
+    # Step 3: Run the compiled program to make sure it works
+    - name: Test on Linux/macOS
+      if: runner.os == 'Linux' || runner.os == 'macOS'
+      run: ./my_app
+
+    - name: Test on Windows
+      if: runner.os == 'Windows'
+      run: ./my_app.exe
