@@ -1,8 +1,8 @@
-name: CI
+# A name for your workflow, which will appear in the "Actions" tab on GitHub
+name: C++ Cross-Platform Build
 
-# Controls when the workflow will run
+# This workflow will run on every push or pull request to the 'main' branch
 on:
-  # Triggers the workflow on push or pull request events for the main branch
   push:
     branches: [ main ]
   pull_request:
