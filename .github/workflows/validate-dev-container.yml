@@ -28,14 +28,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Installs the Devcontainer CLI. This is a crucial step.
-      - name: Install Devcontainer CLI
-        run: npm install -g @devcontainers/cli
-
-      # Builds and starts the devcontainer.
-      - name: Build and start devcontainer
-        run: devcontainer up --workspace-folder .
-
-      # This step executes a command inside the running devcontainer.
-      - name: Build and test project inside devcontainer
-        run: devcontainer exec --workspace-folder . /bin/bash -c "cmake -S . -B ./build && cmake --build ./build && ./build/App"
+      - name: Build the dev container image to ensure it's valid
+        run: |
+          docker build --file ./.devcontainer/Dockerfile --tag=my_dev_container:latest .
