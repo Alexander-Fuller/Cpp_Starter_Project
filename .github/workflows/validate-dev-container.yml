@@ -1,12 +1,16 @@
 # A name for your workflow, which will appear in the "Actions" tab on GitHub
-name: C++ Cross-Platform Build
+name: Validate Dev Container Build
 
 # This workflow will run on every push or pull request to the 'main' branch
 on:
   push:
     branches: [ main ]
+    paths:
+      - '.devcontainer/**'
   pull_request:
     branches: [ main ]
+    paths:
+      - '.devcontainer/**'
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
