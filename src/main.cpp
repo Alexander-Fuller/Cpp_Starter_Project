@@ -1,7 +1,7 @@
 #include <iostream>
 #include <vector>
 
-auto main() -> int {
+int main() {
     std::cout << "start main()\n";
     const std::vector<int> numbers{1, 2, 3};
     for (const int number : numbers) {
