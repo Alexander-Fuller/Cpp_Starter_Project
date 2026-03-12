@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Alexander-Fuller/Cpp_Starter_Project/actions/workflows/ci.yml/badge.svg)](https://github.com/Alexander-Fuller/Cpp_Starter_Project/actions/workflows/ci.yml)
 [![Validate Dev Container](https://github.com/Alexander-Fuller/Cpp_Starter_Project/actions/workflows/validate-devcontainer.yml/badge.svg)](https://github.com/Alexander-Fuller/Cpp_Starter_Project/actions/workflows/validate-devcontainer.yml)
-[![codecov](https://codecov.io/github/Alexander-Fuller/Cpp_starter_project/graph/badge.svg?token=8EFJAWDE41)](https://codecov.io/github/Alexander-Fuller/Cpp_starter_project)
+[![codecov](https://codecov.io/gh/Alexander-Fuller/Cpp_Starter_Project/graph/badge.svg?token=8EFJAWDE41)](https://codecov.io/gh/Alexander-Fuller/Cpp_Starter_Project)
 [![License: Unlicense](https://img.shields.io/badge/license-Unlicense-blue.svg)](https://unlicense.org/)
 
 A starter project for C++ development. This repository provides a fully configured Docker [development container](https://containers.dev/), a CMake build system, unit testing with GoogleTest, sanitizers (ASan, UBSan, TSan), code coverage, and a GitHub CI pipeline for cross-platform testing.
