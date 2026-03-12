@@ -1,0 +1,23 @@
+# Git
+.git/
+
+# Compiled objects
+*.a
+*.exe
+*.lib
+*.o
+*.out
+*.so
+
+# Build artifacts
+build/
+cmake-build-*/
+compile_commands.json
+out/
+*.xml
+
+# Caches and IDE files
+.cache/
+.idea/
+.vs/
+.vscode/

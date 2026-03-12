@@ -1,0 +1,37 @@
+{
+    "name": "C++ Starter Project",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "runArgs": [
+        "--cap-add=SYS_PTRACE", // for LeakSanitizer
+        "--security-opt", // required for ThreadSanitizer
+        "seccomp=unconfined" // required for ThreadSanitizer
+    ],
+    "customizations": {
+        "jetbrains": {
+            "backend": "CLion"
+        },
+        "vscode": {
+            "extensions": [
+                "foxundermoon.shell-format",
+                "llvm-vs-code-extensions.vscode-clangd",
+                "ms-vscode.cmake-tools",
+                "ms-vscode.cpptools",
+                "ryanluker.vscode-coverage-gutters",
+                "streetsidesoftware.code-spell-checker"
+            ],
+            "settings": {
+                "C_Cpp.intelliSenseEngine": "disabled",
+                "clangd.arguments": [
+                    "--background-index",
+                    "--clang-tidy",
+                    "--compile-commands-dir=${workspaceFolder}/build"
+                ],
+                "cmake.configureOnOpen": false,
+                "editor.formatOnSave": true
+            }
+        }
+    },
+    "postCreateCommand": ".devcontainer/post-create.sh"
+}

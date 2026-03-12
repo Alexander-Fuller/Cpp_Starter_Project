@@ -1,0 +1,161 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  cross-platform_build_and_test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false # If Windows fails, don't cancel Linux/Mac immediately
+
+      # Explicitly define the combinations to test
+      matrix:
+        include:
+          # --- Linux ---
+          - name: Ubuntu + GCC
+            os: ubuntu-latest
+            cmake_flags: -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++
+
+          - name: Ubuntu + Clang
+            os: ubuntu-latest
+            cmake_flags: -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+
+          # --- macOS ---
+          # On macOS 'gcc' is actually an alias for AppleClang. To get real GCC
+          # you must use the versioned binary installed by Homebrew.
+          - name: macOS + GCC
+            os: macos-latest
+            cmake_flags: -DCMAKE_C_COMPILER=gcc-14 -DCMAKE_CXX_COMPILER=g++-14
+
+          # On macOS 'clang' is AppleClang, not LLVM Clang. It behaves similarly
+          # but has its own versioning and occasionally different diagnostics.
+          - name: macOS + AppleClang
+            os: macos-latest
+            cmake_flags: -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+
+          # --- Windows ---
+          # No compiler flags needed: CMake auto-detects MSVC on Windows runners.
+          - name: Windows + MSVC
+            os: windows-latest
+            cmake_flags: ""
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v6
+
+    - name: Configure CMake
+      run: cmake -S . -B ./build -DCMAKE_BUILD_TYPE=Release ${{ matrix.cmake_flags }}
+
+    - name: Build Project
+      run: cmake --build ./build --config Release
+
+    - name: Run Tests
+      run: ctest --test-dir ./build --build-config Release --output-on-failure
+
+  asan_ubsan_check:
+    name: Address + UndefinedBehavior Sanitizers
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v6
+
+    - name: Configure CMake with ASan + UBSan
+      run: >
+        cmake -S . -B ./build -G Ninja
+        -DCMAKE_BUILD_TYPE=Debug
+        -DCMAKE_C_COMPILER=clang
+        -DCMAKE_CXX_COMPILER=clang++
+        -DENABLE_ASAN_UBSAN=ON
+
+    - name: Build Project
+      run: cmake --build ./build
+
+    - name: Run Tests
+      env:
+        ASAN_OPTIONS: strict_string_checks=1:detect_stack_use_after_return=1:check_initialization_order=1
+        UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+      run: ctest --test-dir ./build --output-on-failure
+
+  tsan_check:
+    name: ThreadSanitizer ${{ matrix.compiler }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - compiler: GCC
+            cmake_flags: -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++
+          - compiler: Clang
+            cmake_flags: -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v6
+
+    - name: Configure CMake with TSan
+      run: >
+        cmake -S . -B ./build -G Ninja
+        -DCMAKE_BUILD_TYPE=Debug
+        ${{ matrix.cmake_flags }}
+        -DENABLE_TSAN=ON
+
+    - name: Build Project
+      run: cmake --build ./build
+
+    - name: Run Tests
+      env:
+        TSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+      run: ctest --test-dir ./build --output-on-failure
+
+  coverage:
+    name: Code Coverage
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v6
+
+    - name: Install gcovr
+      run: pip install gcovr
+
+    - name: Configure CMake with Coverage
+      run: >
+        cmake -S . -B ./build -G Ninja
+        -DCMAKE_BUILD_TYPE=Debug
+        -DCMAKE_C_COMPILER=gcc
+        -DCMAKE_CXX_COMPILER=g++
+        -DENABLE_COVERAGE=ON
+
+    - name: Build Project
+      run: cmake --build ./build
+
+    - name: Run Tests
+      run: ctest --test-dir ./build --output-on-failure
+
+    - name: Generate Coverage Report
+      run: >
+        gcovr
+        --root .
+        --filter include/
+        --filter src/
+        --exclude src/main.cpp
+        --xml coverage.xml
+        --xml-pretty
+        --print-summary
+
+    - name: Upload Coverage Report to Codecov
+      uses: codecov/codecov-action@v5
+      with:
+        files: coverage.xml
+        token: ${{ secrets.CODECOV_TOKEN }}
+        disable_search: true

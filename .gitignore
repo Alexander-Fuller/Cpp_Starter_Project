@@ -1,0 +1,29 @@
+# Compiled objects
+*.a
+*.exe
+*.lib
+*.o
+*.out
+*.so
+
+# CMake / Build artifacts
+.cache/
+build/
+cmake-build-*/
+compile_commands.json
+out/
+
+# IDE files
+.idea/
+.vs/
+.vscode/
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/tasks.json
+
+# Coverage
+*.gcda
+*.gcno
+*.gcov
+coverage.xml

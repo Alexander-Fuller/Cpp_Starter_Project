@@ -1,0 +1,44 @@
+name: Validate Dev Container
+
+on:
+  pull_request:
+    branches: [ main ]
+    paths:
+      - '.devcontainer/**'
+      - '.github/workflows/validate-devcontainer.yml'
+  push:
+    branches: [ main ]
+    paths:
+      - '.devcontainer/**'
+      - '.github/workflows/validate-devcontainer.yml'
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Build and Run Dev Container
+        # This action builds the container AND starts it
+        uses: devcontainers/ci@v0.3
+        with:
+          # If this matches your devcontainer.json, it works automatically
+          configFile: .devcontainer/devcontainer.json
+          # Do not push the image to a registry
+          push: never
+
+          # Configure, build, and run tests inside the container
+          runCmd: |
+            cmake -S . -B ./build -G Ninja \
+              -DCMAKE_BUILD_TYPE=Debug \
+              -DCMAKE_C_COMPILER=gcc \
+              -DCMAKE_CXX_COMPILER=g++ \
+              -DENABLE_ASAN_UBSAN=ON \
+              -DENABLE_COVERAGE=ON
+            cmake --build ./build
+            ctest --test-dir ./build --output-on-failure

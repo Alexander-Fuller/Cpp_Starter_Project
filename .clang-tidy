@@ -1,0 +1,24 @@
+---
+Checks: >
+    clang-diagnostic-*,
+    clang-analyzer-*,
+    bugprone-*,
+    modernize-*,
+    performance-*,
+    readability-*,
+    portability-*,
+    -google-readability-todo
+
+WarningsAsErrors: ''
+
+# Only check files in your project, don't check system headers or GoogleTest headers
+HeaderFilterRegex: 'src/.*|include/.*|tests/.*'
+
+FormatStyle: 'file'
+
+CheckOptions:
+  - key: readability-identifier-length.IgnoredParameterNames
+    value: 'a|b|x|y|z'
+  - key: readability-identifier-length.IgnoredVariableNames
+    value: 'a|b|x|y|z'
+...
