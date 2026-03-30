@@ -10,16 +10,16 @@ ARG VARIANT
 ARG DEBIAN_FRONTEND=noninteractive
 
 # Install basics for adding repositories
-RUN apt-get update -qq && \
-    apt-get install -y --no-install-recommends \
-        ca-certificates \
-        curl \
-        git \
-        gnupg \
-        lsb-release \
-        software-properties-common \
-        sudo \
-        wget \
+RUN apt-get update -qq \
+    && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    git \
+    gnupg \
+    lsb-release \
+    software-properties-common \
+    sudo \
+    wget \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
@@ -36,22 +36,22 @@ RUN wget -qO- https://apt.kitware.com/keys/kitware-archive-latest.asc | \
 # Install development tools
 RUN apt-get update -qq && \
     apt-get install -y --no-install-recommends \
-        build-essential \
-        clang-${LLVM_VER} \
-        clang-tidy-${LLVM_VER} \
-        clangd-${LLVM_VER} \
-        cmake \
-        g++-${GCC_VER} \
-        gcc-${GCC_VER} \
-        gcovr \
-        gdb \
-        libclang-${LLVM_VER}-dev \
-        libclang-rt-${LLVM_VER}-dev \
-        lld-${LLVM_VER} \
-        lldb-${LLVM_VER} \
-        llvm-${LLVM_VER}-dev \
-        make \
-        ninja-build \
+    build-essential \
+    clang-${LLVM_VER} \
+    clang-tidy-${LLVM_VER} \
+    clangd-${LLVM_VER} \
+    cmake \
+    g++-${GCC_VER} \
+    gcc-${GCC_VER} \
+    gcovr \
+    gdb \
+    libclang-${LLVM_VER}-dev \
+    libclang-rt-${LLVM_VER}-dev \
+    lld-${LLVM_VER} \
+    lldb-${LLVM_VER} \
+    llvm-${LLVM_VER}-dev \
+    make \
+    ninja-build \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
